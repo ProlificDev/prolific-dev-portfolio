@@ -127,6 +127,26 @@ const projects = [
     github: 'https://github.com/cyperpro20/moviedrop',
     screenshot: '/images/moviedrop.jpg',
   },
+  {
+    id: 7,
+    index: '07',
+    title: 'BoomWager',
+    year: '2026',
+    category: 'Web App · Sports Analytics',
+    description:
+      'A data-backed tennis and NBA sports picks platform with a transparent public track record, Telegram delivery, API docs, and a pay-after-win model — users only settle a 30% performance fee after a verified winning ticket.',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'Telegram Bot API', 'REST API'],
+    features: [
+      'Data-backed tennis (ATP/WTA) & NBA moneylines',
+      'Open, verifiable track record of settled picks',
+      'Pay-after-win model (no upfront subscription)',
+      'Automated delivery via Telegram bot',
+      'Public API documentation & live demo',
+    ],
+    link: 'https://www.boomwager.xyz/',
+    github: 'https://github.com/ProlificDev',
+    screenshot: '/images/boomwager.png',
+  },
 ];
 
 const FadeUp = ({ children, delay = 0, className = '' }) => {
