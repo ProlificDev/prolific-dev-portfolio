@@ -4,15 +4,16 @@ import { Link, useLocation } from 'react-router-dom';
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { pathname } = useLocation();
-  const isHome = pathname === '/';
 
   const navLinks = [
     { to: '/', label: 'HOME', type: 'route' },
-    { to: isHome ? '#works' : '/#works', label: 'WORKS', type: 'hash' },
+    { to: '/about', label: 'ABOUT', type: 'route' },
+    { to: '/projects', label: 'PROJECTS', type: 'route' },
     { to: '/blog', label: 'BLOG', type: 'route' },
-    { to: '/new-year', label: 'NEW YEAR', type: 'route', highlight: true },
+    { to: '/new-year', label: 'NEW YEAR', type: 'route' },
     { to: '/referral', label: 'REFERRAL', type: 'route' },
-    { to: isHome ? '#contact' : '/#contact', label: 'CONTACT', type: 'hash' },
+    { to: '/contact', label: 'CONTACT', type: 'route' },
+    { to: '/hire-me', label: 'HIRE ME', type: 'route', highlight: true },
   ];
 
   const isActive = (link) => {

@@ -1,13 +1,31 @@
 export const blogPosts = [
   {
+    slug: 'how-i-built-numshift-whatsapp-migration',
+    date: 'December 2026',
+    isoDate: '2026-12-15',
+    readTime: '5 min read',
+    category: 'Case Study',
+    title: 'How I Built NumShift: Engineering a WhatsApp Number Migration Platform',
+    excerpt:
+      'Behind the architecture of NumShift — combining contact migration workflows, Supabase persistence, and voice-note verification so contacts trust number changes.',
+    tags: ['NumShift', 'React', 'Supabase', 'Backend'],
+    content: [
+      'Changing a phone number or recovering from a WhatsApp restriction creates an immediate problem: your contacts don’t know your new number, and sending a generic text from an unknown line looks like spam.',
+      'I built NumShift (numshift.online) to make number migration structured and trustworthy. Instead of messaging people one by one, a user prepares a personalised notice and attaches a short recorded voice note so recipients can verify their identity by hearing their actual voice.',
+      'On the engineering side, the workflow combines a React frontend, Node.js/Express API endpoints, and Supabase for storing migration records and hosting audio clips reliably across mobile devices.',
+      'Keeping data-fetching clean and delivery flows paced to avoid spam flags taught me how much reliability depends on thoughtful backend state handling rather than just UI polish.',
+    ],
+  },
+  {
     slug: 'building-digitalwashapp-multi-tenant-saas',
     date: 'December 2026',
+    isoDate: '2026-12-05',
     readTime: '5 min read',
     category: 'SaaS & Architecture',
     title: 'Replacing Notebooks with Software: Lessons from Building DigitalWashApp',
     excerpt:
       'How I designed a multi-tenant laundry management platform covering orders, payments, staff roles, and reporting for real-world businesses.',
-    tags: ['SaaS', 'Supabase', 'Multi-Tenant', 'React'],
+    tags: ['SaaS', 'Supabase', 'Multi-Tenant', 'Next.js'],
     content: [
       'Most small and medium laundry businesses still track customer drop-offs, balances, and daily expenses inside paper notebooks or scattered spreadsheets. Mistakes happen easily, staff handovers are messy, and owners rarely have a clear picture of profit until the end of the month.',
       'When building DigitalWashApp, the core challenge was not just creating another dashboard — it was designing workflows that feel faster than writing in a book while staying strict about business data, tenant isolation, and role-based permissions.',
@@ -18,6 +36,7 @@ export const blogPosts = [
   {
     slug: 'internship-to-permanent-engineer',
     date: 'November 2026',
+    isoDate: '2026-11-18',
     readTime: '4 min read',
     category: 'Career',
     title: 'From 3-Month Intern to Permanent Web Developer at FOMOwl',
@@ -34,6 +53,7 @@ export const blogPosts = [
   {
     slug: 'practical-backend-workflows-for-african-markets',
     date: 'October 2026',
+    isoDate: '2026-10-20',
     readTime: '5 min read',
     category: 'Backend Systems',
     title: 'Designing Practical Full-Stack Workflows for African Markets',

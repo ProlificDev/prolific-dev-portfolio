@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import SeoHead, { buildBreadcrumbSchema } from '../components/SeoHead';
 import { blogPosts } from '../data/blogPosts';
 
 const categories = ['All', ...Array.from(new Set(blogPosts.map((p) => p.category)))];
@@ -15,6 +16,15 @@ const Blog = () => {
 
   return (
     <div className="bg-[#111] text-white min-h-screen font-sans">
+      <SeoHead
+        title="Engineering Blog | Ifechukwu Awuzie — Full Stack Developer"
+        description="Technical articles by Ifechukwu Awuzie on SaaS architecture, NumShift, DigitalWashApp, backend workflows, and full-stack software engineering."
+        path="/blog"
+        structuredData={buildBreadcrumbSchema([
+          { name: 'Home', url: '/' },
+          { name: 'Blog', url: '/blog' },
+        ])}
+      />
       {/* ── HERO ── */}
       <section className="relative bg-[#e6e6e6] text-[#111] pt-36 pb-20 px-6">
         <div className="max-w-5xl mx-auto text-center">

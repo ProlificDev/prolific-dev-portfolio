@@ -1,5 +1,8 @@
 import React, { useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
+import SeoHead from '../components/SeoHead';
+import { projects } from '../data/projects';
 import { sendPortfolioEmail, RECIPIENT_EMAIL } from '../utils/sendEmail';
 
 // --- ANIMATION VARIANTS ---
@@ -70,16 +73,6 @@ const HoverCard = ({ children, className = '' }) => (
 );
 
 // --- DATA ---
-const projects = [
-  { id: 1, index: '01', title: 'DigitalWashApp', category: 'Multi-Tenant SaaS', description: 'A multi-tenant SaaS platform for laundry businesses covering customers, orders, payments, expenses, staff, reporting, invoices, reminders, and role-based operational workflows — built with scalability and subscription-based access in mind.', link: 'https://digitalwashapp.com', github: 'https://github.com/ProlificDev', screenshot: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fdigitalwashapp.com?w=800&h=500' },
-  { id: 2, index: '02', title: 'Kennis Power House', category: 'E-Commerce', description: 'A responsive e-commerce application for gadgets, phone accessories, and solar-related products featuring dynamic product presentation, responsive interfaces, and customer-focused navigation.', link: 'https://kennis-ph.netlify.app', github: 'https://github.com/ProlificDev/Kennis-power-house', screenshot: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fkennis-ph.netlify.app?w=800&h=500' },
-  { id: 3, index: '03', title: 'NumShift', category: 'Data Migration & Recovery SaaS', description: 'A SaaS utility focused on WhatsApp and contact migration and recovery workflows after account restrictions or phone-number changes. Implemented frontend architecture, backend services, and database integrations using Supabase.', link: 'https://numshift.online', github: 'https://github.com/cyperpro20/NumShift', screenshot: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fnumshift.online?w=800&h=500' },
-  { id: 4, index: '04', title: 'ReachBack', category: 'Social Audience Backup Utility', description: 'A social-media utility designed to help users preserve follower and friend information across platforms, with data-oriented workflows for collecting, organizing, and presenting user information.', link: 'https://reachback.online', github: 'https://github.com/cyperpro20/reachback', screenshot: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Freachback.online?w=800&h=500' },
-  { id: 5, index: '05', title: 'MovieDrop', category: 'Web App', description: 'A sleek platform for discovering movies and TV shows — browse Now Playing, Coming Soon, filter by genre, get notified on releases, and manage watchlists with a clean, fast UI.', link: 'https://moviedrop.site', github: 'https://github.com/cyperpro20/moviedrop', screenshot: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fmoviedrop.site?w=800&h=500' },
-  { id: 6, index: '06', title: 'EldTrip Planner', category: 'Full Stack', description: 'Enter your trip details and get a fully HOS-compliant schedule with ELD log sheets — automatically. Built for truck drivers to stay FMCSA compliant on every route.', link: 'https://eldtrip-plannner.netlify.app', github: 'https://github.com/ProlificDev/eld-trip-planner', screenshot: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Feldtrip-plannner.netlify.app?w=800&h=500' },
-  { id: 7, index: '07', title: 'BoomWager', category: 'Web App · Sports Analytics', description: 'A data-backed tennis and NBA sports picks platform with a transparent public track record, Telegram delivery, API docs, and a pay-after-win model — no subscription or deposit required.', link: 'https://www.boomwager.xyz/', github: 'https://github.com/ProlificDev', screenshot: '/images/boomwager.png' },
-];
-
 const contactItems = [
   { label: 'Location', value: 'Anambra State, Nigeria' },
   { label: 'Email', value: 'prolificdevinnovations@gmail.com', href: 'mailto:prolificdevinnovations@gmail.com' },
@@ -138,21 +131,45 @@ const SpaceHero = () => (
     </div>
 
     {/* Main Text Content inside the blob */}
-    <div className="relative z-20 text-center max-w-4xl mx-auto px-6 mt-32 md:mt-32">
+    <div className="relative z-20 text-center max-w-4xl mx-auto px-6 mt-28 md:mt-28 pb-12">
       <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, ease: "easeOut" }}>
-        <h1 className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6">
-          Ifechukwu Emmanuel Awuzie:<br/>Software Engineer
+        <p className="font-sans text-[11px] md:text-xs font-bold tracking-[0.25em] uppercase text-white/75 mb-4">
+          ProlificDev · Nigeria · Open to International Remote Roles &amp; Freelance
+        </p>
+        <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+          I&apos;m Ifechukwu Awuzie, a Full Stack Developer Building Software That Solves Real Problems.
         </h1>
-        <p className="font-sans text-xs md:text-sm font-bold tracking-[0.25em] uppercase text-white/70 mb-5">
-          Full-Stack &amp; Backend Systems · Anambra State, Nigeria
+        <p className="font-sans text-sm md:text-base text-white/85 max-w-3xl mx-auto leading-relaxed mb-8">
+          I build web applications, backend systems and digital products that solve practical problems.
+          I enjoy engineering reliable solutions, exploring emerging technologies and turning ideas into functional software.
         </p>
-        <p className="font-sans text-sm md:text-base text-white/90 max-w-3xl mx-auto leading-relaxed">
-          It WAS gone almost as soon as it came, so it is hardly surprising that we didn't even notice it. 
-          Only in 2026, four years after the event, did clients start realising the sheer velocity at which robust, 
-          scalable applications could be built. Scouring the codebase, they noticed a burst of elegant logic and 
-          perfect UI with unimaginable ferocity. Lasting less than a few sprints, it hit production, releasing 
-          roughly as much value as an entire engineering team spits out over five years.
-        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3 font-sans text-xs font-bold tracking-widest uppercase">
+          <Link
+            to="/projects"
+            className="bg-white text-[#111] px-6 py-3 rounded-full hover:scale-105 transition-transform"
+          >
+            View My Work →
+          </Link>
+          <Link
+            to="/hire-me"
+            className="border-2 border-white text-white px-6 py-3 rounded-full hover:bg-white hover:text-[#111] transition-colors"
+          >
+            Hire Me
+          </Link>
+          <Link
+            to="/contact"
+            className="border-2 border-white/50 text-white px-6 py-3 rounded-full hover:border-white transition-colors"
+          >
+            Contact Me
+          </Link>
+          <a
+            href="/Ifechukwu_Awuzie_CV.pdf"
+            download
+            className="border-2 border-white/30 text-white/90 px-6 py-3 rounded-full hover:border-white transition-colors"
+          >
+            Download CV ↓
+          </a>
+        </div>
       </motion.div>
     </div>
   </div>
@@ -190,6 +207,11 @@ const Home = () => {
 
   return (
     <div className="bg-[#111] text-white min-h-screen font-sans">
+      <SeoHead
+        title="Full Stack Developer in Nigeria | Ifechukwu Awuzie"
+        description="Ifechukwu Awuzie is a Nigerian full stack developer building scalable web applications, backend systems and AI-powered software solutions. Explore projects, technical expertise and professional experience."
+        path="/"
+      />
       <SpaceHero />
       
       {/* ── ABOUT ── */}
@@ -417,15 +439,16 @@ const Home = () => {
             {visibleProjects.map((p, i) => (
               <StaggerItem key={p.id}>
                 <HoverCard className="group border-2 border-[#111] p-8 rounded-3xl bg-white/50 backdrop-blur-sm relative overflow-hidden shadow-[4px_4px_0px_#111]">
-                  <div className="mb-6 overflow-hidden rounded-xl aspect-[16/10] border-2 border-[#111]">
-                    <img src={p.screenshot} alt={p.title} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
-                  </div>
+                  <Link to={`/projects/${p.slug}`} className="block mb-6 overflow-hidden rounded-xl aspect-[16/10] border-2 border-[#111]">
+                    <img src={p.screenshot} alt={`${p.title} — ${p.subtitle}`} loading="lazy" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+                  </Link>
                   <h3 className="font-display text-2xl mb-2">{p.index} - {p.title}</h3>
                   <p className="font-sans text-xs tracking-[0.2em] uppercase opacity-70 mb-4">{p.category}</p>
-                  <p className="font-sans text-sm opacity-80 mb-6">{p.description}</p>
-                  <div className="flex gap-4 font-sans font-bold tracking-widest uppercase text-xs">
-                    <a href={p.link} target="_blank" rel="noreferrer" className="bg-[#111] text-white px-6 py-2 rounded-full hover:scale-105 transition-transform">Launch ↗</a>
-                    <a href={p.github} target="_blank" rel="noreferrer" className="border-2 border-[#111] px-6 py-2 rounded-full hover:bg-gray-100 transition-colors">Code ↗</a>
+                  <p className="font-sans text-sm opacity-80 mb-6">{p.summary}</p>
+                  <div className="flex flex-wrap gap-3 font-sans font-bold tracking-widest uppercase text-xs">
+                    <Link to={`/projects/${p.slug}`} className="bg-[#111] text-white px-5 py-2.5 rounded-full hover:scale-105 transition-transform">Case Study →</Link>
+                    <a href={p.link} target="_blank" rel="noreferrer" className="border-2 border-[#111] px-5 py-2.5 rounded-full hover:bg-gray-100 transition-colors">Live ↗</a>
+                    <a href={p.github} target="_blank" rel="noreferrer" className="border-2 border-[#111]/30 px-5 py-2.5 rounded-full hover:border-[#111] transition-colors">Code ↗</a>
                   </div>
                 </HoverCard>
               </StaggerItem>
