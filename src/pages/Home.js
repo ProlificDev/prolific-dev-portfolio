@@ -500,8 +500,8 @@ const Home = () => {
               {status.state === 'sent' && (
                 <p className="text-center font-bold tracking-wide text-sm mt-4 text-green-400">
                   {status.mode === 'mailto'
-                    ? `✓ Your email app is opening with your message addressed to ${RECIPIENT_EMAIL}.`
-                    : `✓ Message sent to ${RECIPIENT_EMAIL}. I'll get back to you shortly!`}
+                    ? '✓ Your email app is opening with your message addressed to Ifechukwu Awuzie.'
+                    : '✓ Your message has been sent to Ifechukwu Awuzie.'}
                 </p>
               )}
               {status.state === 'error' && (

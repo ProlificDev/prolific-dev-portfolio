@@ -327,8 +327,8 @@ const NewYear = () => {
           {status.state === 'sent' && (
             <p className="text-center font-bold tracking-wide text-sm text-green-400">
               {status.mode === 'mailto'
-                ? `✓ Your email app is opening with your offer claim addressed to ${RECIPIENT_EMAIL}.`
-                : `✓ Offer claim sent to ${RECIPIENT_EMAIL}. I'll follow up shortly!`}
+                ? '✓ Your email app is opening with your offer claim addressed to Ifechukwu Awuzie.'
+                : '✓ Your offer claim has been sent to Ifechukwu Awuzie.'}
             </p>
           )}
           {status.state === 'error' && (

@@ -377,8 +377,8 @@ const Referral = () => {
           {status.state === 'sent' && (
             <p className="text-center font-bold tracking-wide text-sm text-green-400">
               {status.mode === 'mailto'
-                ? `✓ Your email app is opening with your referral addressed to ${RECIPIENT_EMAIL}.`
-                : `✓ Referral submitted to ${RECIPIENT_EMAIL}. I'll reach out soon!`}
+                ? '✓ Your email app is opening with your referral addressed to Ifechukwu Awuzie.'
+                : '✓ Your referral has been sent to Ifechukwu Awuzie.'}
             </p>
           )}
           {status.state === 'error' && (
